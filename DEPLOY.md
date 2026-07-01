@@ -14,7 +14,7 @@ Project-specific deployment notes. For general Pi operations (SSH, nginx convent
 | Database | none |
 | pm2 process | none |
 | Nginx config | `/etc/nginx/sites-available/anguspi` — `location /war-of-roses/` block |
-| GitHub | https://github.com/gwpcasey/war-of-roses |
+| GitHub | https://github.com/Phlashy/war-of-roses |
 
 ---
 
@@ -32,7 +32,7 @@ ssh gordon@anguspi.local "cd ~/war-of-roses && git pull"
 
 1. Clone repo:
    ```bash
-   ssh gordon@anguspi.local "git clone https://github.com/gwpcasey/war-of-roses.git ~/war-of-roses"
+   ssh gordon@anguspi.local "git clone https://github.com/Phlashy/war-of-roses.git ~/war-of-roses"
    ```
 2. Set permissions so Nginx (running as `www-data`) can read the files:
    ```bash
