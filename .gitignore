@@ -1,0 +1,13 @@
+.DS_Store
+
+# Claude Code — local user settings, not for the repo
+.claude/settings.local.json
+
+# Symlinks to shared Pi/deploy notes that live in Dropbox, not in the repo
+ANGUSPI_OPERATIONS.md
+DEPLOY_TEMPLATE.md
+PI_FRESH_SETUP_GUIDE.md
+code-review-qa-prompt.md
+
+# Preview scratch
+node_modules/

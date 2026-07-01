@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>War of the Roses: Field of Battle</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+<div id="screen-campaign" class="screen">
+  <div class="campaign-panel">
+    <div class="campaign-header">
+      <h1>War of the Roses</h1>
+      <p class="campaign-subtitle">A campaign across five battles · 1455 — 1485</p>
+    </div>
+
+    <div class="side-picker">
+      <h2>Choose your house</h2>
+      <div class="side-options">
+        <button class="campaign-side-btn" data-side="lancaster">
+          <span class="rose-dot lancaster"></span>
+          <span class="campaign-side-name">Lancaster</span>
+          <span class="campaign-side-tag">Red rose</span>
+        </button>
+        <button class="campaign-side-btn" data-side="york">
+          <span class="rose-dot york"></span>
+          <span class="campaign-side-name">York</span>
+          <span class="campaign-side-tag">White rose</span>
+        </button>
+      </div>
+      <p id="campaign-side-hint" class="campaign-hint">Pick a house to begin your campaign.</p>
+    </div>
+
+    <h2 class="battles-heading">Battles</h2>
+    <div id="campaign-battles" class="campaign-battles"></div>
+
+    <div class="campaign-footer">
+      <button id="campaign-reset" class="text-btn">Reset campaign progress</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-roster" class="screen hidden">
+  <div class="roster-panel">
+    <div class="roster-header">
+      <h1 id="roster-battle-name"></h1>
+      <span id="roster-battle-year" class="year-badge"></span>
+    </div>
+    <p id="roster-narrative" class="narrative"></p>
+    <div id="roster-mechanic" class="mechanic-banner"></div>
+
+    <div class="roster-side-info" id="roster-side-info"></div>
+
+    <h2>Choose 3 units</h2>
+    <div id="roster-units" class="unit-grid"></div>
+
+    <div class="roster-footer">
+      <div>Selected: <span id="roster-selected-display">[ ] [ ] [ ]</span></div>
+      <div class="roster-footer-actions">
+        <button id="roster-back" class="secondary-btn">&lsaquo; Back</button>
+        <button id="roster-confirm" disabled>To battle &rsaquo;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-battle" class="screen hidden">
+  <div class="hud-top">
+    <div class="stronghold-hp left">
+      <span class="label" id="hp-label-left">LANCASTER</span>
+      <div class="hp-bar"><div class="hp-fill" id="hp-player"></div></div>
+    </div>
+    <div id="battle-info"></div>
+    <div class="stronghold-hp right">
+      <div class="hp-bar"><div class="hp-fill ai" id="hp-ai"></div></div>
+      <span class="label" id="hp-label-right">YORK</span>
+    </div>
+  </div>
+
+  <div id="battle-prompt" class="battle-prompt">Step 1: pick a unit below &nbsp;→&nbsp; Step 2: click a lane (button 1/2/3 or anywhere in the lane) to deploy</div>
+
+  <div class="battlefield-wrap">
+    <canvas id="battlefield" width="960" height="540"></canvas>
+    <div id="battle-flash" class="battle-flash"></div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="cp-display">
+      <span class="cp-label">CP</span>
+      <div id="cp-bar" class="cp-bar"></div>
+    </div>
+    <div id="unit-buttons" class="unit-buttons"></div>
+    <div class="lane-buttons">
+      <span>Lane:</span>
+      <button class="lane-btn" data-lane="0">1</button>
+      <button class="lane-btn" data-lane="1">2</button>
+      <button class="lane-btn" data-lane="2">3</button>
+    </div>
+    <button id="pause-btn">&#10073;&#10073; Pause</button>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen overlay hidden">
+  <div class="dialog">
+    <h2>Paused</h2>
+    <button id="pause-resume">Resume</button>
+    <button id="pause-restart">Restart battle</button>
+    <button id="pause-menu">Main menu</button>
+  </div>
+</div>
+
+<div id="screen-end" class="screen overlay hidden">
+  <div class="dialog end-dialog">
+    <h2 id="end-title"></h2>
+    <p id="end-message"></p>
+    <div id="end-aftermath" class="end-aftermath hidden"></div>
+    <div id="end-buttons"></div>
+  </div>
+</div>
+
+<script>const _v = "p3-1";</script>
+<script src="js/units.js?v=p4-9"></script>
+<script src="js/battles.js?v=p4-9"></script>
+<script src="js/campaign.js?v=p4-9"></script>
+<script src="js/battle.js?v=p4-9"></script>
+<script src="js/render.js?v=p4-9"></script>
+<script src="js/ai.js?v=p4-9"></script>
+<script src="js/ui.js?v=p4-9"></script>
+<script src="js/main.js?v=p4-9"></script>
+</body>
+</html>
